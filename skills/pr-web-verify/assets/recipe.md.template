@@ -1,0 +1,45 @@
+# <TICKET> - <what is being verified>
+
+PR: <url> - App: <app> on port <PORT> - Evidence class: <static-visual | temporal | journey>
+
+## Preconditions
+
+- <app> served from this checkout on <PORT>, env <dev | staging | local> (check with `for p in $(lsof -ti:<PORT> -sTCP:LISTEN); do lsof -p $p | awk '$4=="cwd"{print $NF}'; done`)
+- Signed in: <no | yes, by hand in the headed window, session saved to `<gitignored dir>/<app>-<env>-state.json` | yes, in the user's own browser>
+- Viewport <1440x900 | 390x844>, theme <light | dark>, locale <locale> (`<LOCALE_COOKIE>` cookie)
+- <any account data the flow needs, e.g. "an account with at least one saved address">
+
+## Env and server (never commit)
+
+<None, or e.g. "`NEXT_PUBLIC_SHOW_GALLERY=true` in `.env.development.local` for `/showcase`, then restart the server." In a worktree: symlink the main checkout's env files.>
+
+## Stubs (never commit)
+
+Route stubs:
+
+```bash
+<pw route "**/<path>" --status=<n> --body='<json>' --content-type=application/json>
+```
+
+Local source stub: <None, or the file and the exact diff, with a [<TICKET>-STUB] console.log per stubbed call>
+
+<Why each stub is needed.>
+
+## Steps
+
+| #   | Scenario   | Route and actions                                            | Expected result                                                  |
+| --- | ---------- | ------------------------------------------------------------ | ---------------------------------------------------------------- |
+| 1   | <scenario> | <route, clicks by role and name, viewport/theme switches>    | <what the page shows; which stubbed request appears in `pw requests`> |
+
+For a before shot, follow the skill's Step 4 swap for these files (<list them, marked M, D or A>), capture, then swap back.
+
+## Writes
+
+<None, or every write the flow could make and why it is safe (stubbed, or a read-only account).>
+
+## Clean up
+
+- `pw unroute`, `pw close`
+- Revert env changes: <the flags and launcher entries you added, env symlinks>
+- Revert the source stub: `git checkout -- <path>`
+- Confirm: `git status --short` prints none of the above and `git diff | grep -n "STUB"` prints nothing

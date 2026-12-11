@@ -1,0 +1,36 @@
+# Web verify profile
+
+Read by the `pr-web-verify` skill. Keep it at `.claude/web-verify.md` in the repo. Write `unknown` for anything you have not checked.
+
+## Apps
+
+| App path prefix | `<PORT>` | Start command (from the checkout under test) | Gallery for components | Sign-in | Browser |
+| --------------- | -------- | -------------------------------------------- | ---------------------- | ------- | ------- |
+| `<apps/web/>`   | <3000>   | `<pnpm dev --filter web>`                    | <Storybook on 6006 / `/showcase/<component>` / none> | <none / email+password, only under `(app)` / OAuth that needs the user's own browser> | <playwright-cli / the user's own browser> |
+
+Shared UI packages and the gallery that renders them:
+
+- `<packages/ui/>` -> <Storybook on 6006, story id `components-<name>--<state>`>
+
+## Capture settings
+
+- Locale cookie: `<NEXT_LOCALE>` (values <en, de>; default <en>)
+- Theme: localStorage key `<theme>` (values light, dark; default <light>), or <a query param / system only>
+- Viewports the app serves: <desktop and mobile / desktop only (phones get a block screen)>
+- Gallery needs: <nothing / `NEXT_PUBLIC_SHOW_GALLERY=true` in `.env.development.local` and a restart>
+
+## Paths
+
+- Evidence dir (gitignored): `<screenshots>`
+- Session state dir (gitignored, holds live tokens): `<e2e/.auth>`
+- Recipes dir: `<e2e/recipes>`
+- Existing e2e specs: `<e2e/**/*.spec.ts>`
+
+## Never do
+
+- <writes that reach shared data: "never click Approve on /admin/requests", "never run a deploy">
+
+## Notes
+
+- <redirect for logged-out visits: "a protected page redirects to /login">
+- <dev server quirks: "next dev rewrites next-env.d.ts; restore it after the run">

@@ -1,0 +1,32 @@
+### Screenshots / Videos
+
+<app> captures from `<evidence dir>/<TICKET>/web/`, <1440x900 | 390x844>, <light | dark>, <locale>, env <dev | staging | local>.
+
+Evidence: <static-visual | temporal | journey | structural-runtime>
+
+<For a bug fix only: Reproduced: <yes | no | unclear> (<before captures that show it, or what was tried and what differed>)>
+
+<table>
+  <tr>
+    <th>Scenario</th>
+    <th>Before</th>
+    <th>After</th>
+  </tr>
+  <tr>
+    <td><scenario 1></td>
+    <td>
+
+![NN-scenario-before](./NN-scenario-before.png) or -
+
+</td>
+    <td>
+
+![NN-scenario-after](./NN-scenario-after.png) or, for a recorded scenario, the bare line ./NN-scenario-after.mp4
+
+</td>
+  </tr>
+</table>
+
+<For a slideshow: "Scenario N is a slideshow of stills, not a recording.">
+
+<One line on what this class does not prove, e.g. "Screenshots do not prove the event reaches analytics or how the feed updates under load.">
