@@ -16,7 +16,7 @@ Pick the skills you want, then pick your agents. To install by hand, copy a fold
 
 | Skill | What it does | Needs |
 | ----- | ------------ | ----- |
-| [`pr-web-verify`](skills/pr-web-verify/SKILL.md) | Decides whether a web PR can be proven in a browser, captures before/after screenshots or videos with playwright-cli, fills the PR's Screenshots / Videos table, and leaves a recipe when setup was needed. | `gh` 2.103+, Node (for `npx @playwright/cli`), ffmpeg |
+| [`pr-web-verify`](skills/pr-web-verify/SKILL.md) | Decides whether a web PR can be proven in a browser, captures before/after screenshots or videos with playwright-cli, fills the PR's Screenshots / Videos table, and leaves a recipe when setup was needed. | `gh` 2.103+, Node (for `npx @playwright/cli`), ffmpeg, Python 3 |
 | [`showcase`](skills/showcase/SKILL.md) | Turns before/after clips or screenshots into one showcase: two phone frames or two browser windows side by side with Before/After pills and a caption. Motion becomes a 60 fps video with a half-speed replay; a static change becomes a PNG. | ffmpeg, Python 3 with Pillow, macOS (SF fonts; `xcrun simctl` for iOS simulator recording) |
 | [`pr-artifact`](skills/pr-artifact/SKILL.md) | Writes a one-page reviewer brief (why, what changed, how it was tested, risk) and publishes it to the PR's Artifacts tab. Markdown in, styled HTML out, with no JavaScript, because GitHub runs none there. Includes a layout check at phone and desktop widths. | pandoc 3.8+, `gh` with the `github/gh-pr-artifact` extension, Chrome (layout check only) |
 

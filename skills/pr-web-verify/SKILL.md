@@ -15,7 +15,7 @@ You take one PR for a web app and answer four questions for the person who runs 
 
 When the check needed setup a teammate could not guess (a route stub, a feature flag, a sign-in, a specific account state), you also leave a recipe `.md` so the next person repeats it in minutes.
 
-`references/` and `assets/` below are this skill's own folder. Read `references/playwright-cli-gotchas.md` before driving the browser.
+`references/`, `assets/` and `scripts/` below are this skill's own folder, written `<skill>` in commands. Read `references/playwright-cli-gotchas.md` before driving the browser.
 
 ## The project profile
 
@@ -247,9 +247,9 @@ Always absolute paths. Relative paths inside a worktree point at the wrong check
 
 If the section already holds uploaded images (`user-attachments` or `<img` tags), do not replace it: print the new rows and ask the user where they go.
 
-Otherwise build the section from `assets/pr-screenshots-section.md.template`: `Evidence: <class>`, for a bug fix the `Reproduced:` line from Step 4 with the before captures it names, the capture settings line (viewport, theme, locale, env), then a Scenario / Before / After table whose cells reference the captures as `./NN-<scenario>-<before|after>.png`, then one line on what the class does not prove. Cells with no image get `-`. A video cell holds the bare reference `./NN-<scenario>-<before|after>.mp4` on its own line, which `--attach` rewrites to a player; look at the rendered cell after the upload. The same `--body-file` and `--attach` flags work on `gh pr create`, so a PR opened after the captures can carry its evidence from its first body.
+Otherwise build the section from `assets/pr-screenshots-section.md.template`: `Evidence: <class>`, for a bug fix the `Reproduced:` line from Step 4 with the before captures it names, the capture settings line (viewport, theme, locale, env), then a Scenario / Before / After table whose cells reference the captures as `./NN-<scenario>-<before|after>.png`, then one line on what the class does not prove. Cells with no image get `-`. A video cell holds the bare reference `./NN-<scenario>-<before|after>.mp4` on its own line; after the upload, `scripts/place-videos.py` turns it into the video's URL, which GitHub renders as a player. The same `--body-file` and `--attach` flags work on `gh pr create`, so a PR opened after the captures can carry its evidence from its first body.
 
-Upload with `gh pr edit --attach` (gh 2.103 or later). It puts each file on `github.com/user-attachments/assets/...` and rewrites every matching `./file.png` reference in the body. Do not link `raw.githubusercontent.com` files: they break in a private repo and once the branch is deleted.
+Upload with `gh pr edit --attach` (gh 2.103 or later). It puts each file on `github.com/user-attachments/assets/...` and rewrites every matching `![x](./file.png)` reference in the body. A bare `./file.mp4` line is not rewritten: `gh` appends the video's URL at the end of the body instead (gh 2.103.3), so the upload is followed by `scripts/place-videos.py`, which moves each URL into its cell after checking it against the file's size. Do not link `raw.githubusercontent.com` files: they break in a private repo and once the branch is deleted.
 
 ```bash
 cd <OUT>
@@ -257,8 +257,11 @@ BACKUP="$(mktemp -d)/body-backup.md"; gh pr view <PR> --json body --jq .body > "
 gh pr view <PR> --json body --jq .body > pr-body.md
 # edit pr-body.md: replace from "### Screenshots / Videos" to the end with the new section
 gh pr edit <PR> --body-file pr-body.md $(find . -maxdepth 1 \( -name '[0-9]*.png' -o -name '[0-9]*.mp4' \) | sort | sed 's|^|--attach |')   # this run's files only (Step 3 moved older ones aside)
+gh pr view <PR> --json body --jq .body > pr-body.md
+python3 -I <skill>/scripts/place-videos.py pr-body.md $(find . -maxdepth 1 -name '[0-9]*.mp4' | sort)   # same order as --attach; skip when there are no videos
+gh pr edit <PR> --body-file pr-body.md
 gh pr view <PR> --json body --jq .body | awk '/### Screenshots/,0' | grep -c "user-attachments"   # one per image and one per video
-gh pr view <PR> --json body --jq .body | grep -n '](\./' || echo "no local paths left"
+gh pr view <PR> --json body --jq .body | grep -nE '(\]\(|^)\./' || echo "no local paths left"
 rm pr-body.md
 ```
 
