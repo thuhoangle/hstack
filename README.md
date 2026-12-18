@@ -2,6 +2,10 @@
 
 Agent skills for showing a UI change to reviewers: prove it in the browser, then present the before and after side by side.
 
+https://github.com/user-attachments/assets/19c20e93-e032-4655-9720-1b73af08c53f
+
+The video is built from a real run on one PR; its source is in [`promo/`](promo/README.md).
+
 Each skill is a plain [Agent Skill](https://agentskills.io) folder (`skills/<name>/SKILL.md`), so it works in Claude Code, Codex, Cursor, OpenCode and other agents that read skills.
 
 ## Install
