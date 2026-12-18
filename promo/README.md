@@ -1,9 +1,13 @@
 # hstack promo
 
-The 42-second promo video, built with Remotion. The footage is real output of the three skills on
+The 42-second promo video, built with Remotion. The footage comes from a run on
 [fragrance-discovery-engine#54](https://github.com/thuhoangle/fragrance-discovery-engine/pull/54):
-`pr-web-verify` recorded the before/after clips against that repo's e2e mock backend, `showcase`
-composed them, and `pr-artifact` wrote the brief.
+the before/after clips were recorded by a temporary Playwright spec against that repo's e2e mock
+backend, following `pr-web-verify`'s steps; `showcase` composed them, and `pr-artifact` wrote the
+brief. The terminal in the second scene is drawn text that summarises that run.
+
+Rendering needs macOS: the text uses the SF fonts through `-apple-system`, and another system
+falls back to Arial and shifts the layout.
 
 ## Render
 
